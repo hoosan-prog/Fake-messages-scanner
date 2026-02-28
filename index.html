@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+  <meta name="description"
+    content="CyberQalqon — Sun'iy intellekt yordamida firibgarlik xabarlarini aniqlash va kiberxavfsizlikni ta'minlash platformasi. Pul o'g'irlash va fishing hujumlaridan himoyalaning.">
+  <meta name="keywords"
+    content="kiberxavfsizlik, firibgarlik, scam, fraud, xavfsizlik, sun'iy intellekt, AI, O'zbekiston">
+  <meta name="author" content="CyberQalqon">
+  <meta name="theme-color" content="#0a0e1a">
+  <!-- MIT App Inventor WebView / Mobile App compatibility -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+  <title>CyberQalqon — AI Kiberxavfsizlik Yordamchisi</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+</head>
+
+<body>
+  <!-- Background Grid -->
+  <div class="bg-grid"></div>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="#" class="logo">
+        <div class="logo-icon">🛡️</div>
+        <span class="logo-text">CyberQalqon</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#analyze">Tekshirish</a></li>
+        <li><a href="#features">Imkoniyatlar</a></li>
+        <li><a href="#tips">Maslahatlar</a></li>
+      </ul>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menyu">☰</button>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO SECTION ===================== -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        <span>Sun'iy intellekt bilan ishlaydi</span>
+      </div>
+
+      <h1>
+        Xabarlaringiz <span class="gradient-text">xavfsizligini</span><br>
+        bir lahzada tekshiring
+      </h1>
+
+      <p class="hero-description">
+        CyberQalqon — firibgarlik xabarlarini sun'iy intellekt yordamida tahlil qilib, sizni pul o'g'irlash, fishing va
+        boshqa kiberjinoyatlardan himoya qiladi. Screenshot yoki matnni yuklang — AI bir necha soniyada javob beradi.
+      </p>
+
+      <div class="hero-image">
+        <img src="hero.png" alt="CyberQalqon - Kiberxavfsizlik dasturi" width="480" height="auto">
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-bar">
+        <div class="stat-item">
+          <span class="stat-number" data-count="15000" data-suffix="+">0</span>
+          <span class="stat-label">Tekshirilgan xabarlar</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-count="4200" data-suffix="+">0</span>
+          <span class="stat-label">Bloklangan firibgarliklar</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number" data-count="98" data-suffix="%">0</span>
+          <span class="stat-label">Aniqlik darajasi</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ANALYSIS SECTION ===================== -->
+  <section class="analysis-section" id="analyze">
+    <div class="container">
+      <div class="section-header">
+        <h2>🔍 Xabarni tekshirish</h2>
+        <p>Screenshot yuklang yoki xabar matnini kiriting — AI tahlil qiladi</p>
+      </div>
+
+      <!-- Tab Switcher -->
+      <div class="tab-switcher">
+        <button class="tab-btn active" data-tab="image" id="tabImage">
+          📷 Screenshot
+        </button>
+        <button class="tab-btn" data-tab="text" id="tabText">
+          ✏️ Matn
+        </button>
+      </div>
+
+      <!-- Analysis Card -->
+      <div class="glass-card">
+        <!-- Image Upload Panel -->
+        <div class="tab-panel active" data-tab="image">
+          <div class="upload-zone" id="uploadZone">
+            <div id="uploadContent">
+              <span class="upload-icon">📤</span>
+              <p class="upload-title">Screenshot yuklash</p>
+              <p class="upload-subtitle">Rasmni bu yerga tashlang, bosib tanlang yoki <strong>Ctrl+V</strong>
+                bosing<br><small>PNG, JPG, WEBP — max 10MB</small></p>
+            </div>
+            <div id="previewWrapper" class="upload-preview-wrapper hidden">
+              <img id="uploadPreview" class="upload-preview" alt="Yuklangan rasm">
+              <button id="removeImageBtn" class="remove-image-btn" title="Rasmni o'chirish">✕</button>
+            </div>
+            <input type="file" id="fileInput" accept="image/*" hidden>
+          </div>
+        </div>
+
+        <!-- Text Input Panel -->
+        <div class="tab-panel" data-tab="text">
+          <div class="text-input-zone">
+            <textarea id="textInput"
+              placeholder="Shubhali xabar matnini bu yerga kiriting yoki joylashtiring...&#10;&#10;Misol: &quot;Tabriklaymiz! Siz 5,000,000 so'm yutdingiz! Sovrinni olish uchun karta ma'lumotlaringizni yuboring...&quot;"
+              maxlength="5000"></textarea>
+            <span class="char-count" id="charCount">0 / 5000</span>
+          </div>
+        </div>
+
+        <!-- Analyze Button -->
+        <button class="analyze-btn" id="analyzeBtn">
+          <span>
+            <span class="btn-text">🔍 AI bilan tahlil qilish</span>
+            <div class="spinner"></div>
+          </span>
+        </button>
+      </div>
+
+      <!-- ===================== RESULTS ===================== -->
+      <div class="results-section" id="resultsSection">
+        <div class="result-card">
+          <!-- Result Header -->
+          <div class="result-header" id="resultHeader">
+            <div class="result-icon" id="resultIcon">🛡️</div>
+            <div>
+              <div class="result-title" id="resultTitle">Natija</div>
+              <div class="result-subtitle" id="resultSubtitle">Tahlil yakunlandi</div>
+            </div>
+          </div>
+
+          <!-- Safety Meter -->
+          <div class="safety-meter">
+            <div class="meter-label">
+              <span>Xavfsizlik darajasi</span>
+              <span class="meter-value" id="meterValue">0%</span>
+            </div>
+            <div class="meter-track">
+              <div class="meter-fill" id="meterFill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Result Body -->
+          <div class="result-body">
+            <h3>📊 AI tahlili</h3>
+            <p class="analysis-text" id="analysisText"></p>
+
+            <h3>🔎 Topilgan belgilar</h3>
+            <ul class="findings-list" id="findingsList"></ul>
+
+            <!-- Advice Box -->
+            <div class="advice-box" id="adviceBox">
+              <h4>💡 Tavsiyalar</h4>
+              <div id="adviceContent"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FEATURES SECTION ===================== -->
+  <section class="features-section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <h2>⚡ Imkoniyatlar</h2>
+        <p>CyberQalqon sizni firibgarlardan qanday himoya qiladi</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🤖</div>
+          <h3>Sun'iy intellekt tahlili</h3>
+          <p>Xabarlarni chuqur tahlil qilib, firibgarlik belgilarini aniqlaydi. O'zbek, rus va ingliz tillarida
+            ishlaydi.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📸</div>
+          <h3>Screenshot tekshirish</h3>
+          <p>Kelgan xabar screenshotini yuklang — dastur rasmni tahlil qilib, xavfsizlik darajasini aniqlaydi.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Tezkor natija</h3>
+          <p>Bir necha soniya ichida to'liq tahlil natijasini oling. Real-time sun'iy intellekt texnologiyasi.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🔗</div>
+          <h3>Havola tekshirish</h3>
+          <p>Xabardagi havolalarni fishing va zararli saytlarga tekshiradi. Shubhali domenlarni aniqlaydi.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">💳</div>
+          <h3>Moliyaviy himoya</h3>
+          <p>Bank karta ma'lumotlarini so'rash, soxta to'lovlar va pul o'g'irlash urinishlarini aniqlaydi.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <h3>Barcha qurilmalarda</h3>
+          <p>Telefon, planshet va kompyuterda ishlaydi. Responsive dizayn barcha ekran o'lchamlariga moslashgan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TIPS SECTION ===================== -->
+  <section class="tips-section" id="tips">
+    <div class="container">
+      <div class="section-header">
+        <h2>📚 Xavfsizlik maslahatlari</h2>
+        <p>Firibgarlardan himoyalanish uchun muhim qoidalar</p>
+      </div>
+
+      <div class="tips-grid">
+        <div class="tip-card">
+          <div class="tip-number">01</div>
+          <div>
+            <h3>Karta ma'lumotlarini bermang</h3>
+            <p>Hech qachon karta raqamingiz, CVV kodi, PIN kod yoki SMS tasdiqlash kodlarini begona shaxslarga bermang.
+              Bank hech qachon bu ma'lumotlarni so'ramaydi.</p>
+          </div>
+        </div>
+
+        <div class="tip-card">
+          <div class="tip-number">02</div>
+          <div>
+            <h3>Shubhali havolalarni bosmang</h3>
+            <p>Noma'lum havolalarni bosmang. Ayniqsa qisqartirilgan linklar (bit.ly, goo.gl) va bepul domenli saytlardan
+              ehtiyot bo'ling.</p>
+          </div>
+        </div>
+
+        <div class="tip-card">
+          <div class="tip-number">03</div>
+          <div>
+            <h3>"Shoshiling" deyishsa — to'xtang</h3>
+            <p>Firibgarlar sizni shoshirishga harakat qiladi. Agar kimdir "darhol", "shoshiling", "vaqt cheklangan" desa
+              — bu klassik firibgarlik usuli.</p>
+          </div>
+        </div>
+
+        <div class="tip-card">
+          <div class="tip-number">04</div>
+          <div>
+            <h3>Rasmiy manbalardan tekshiring</h3>
+            <p>Bankdan xabar kelsa, bankka to'g'ridan-to'g'ri qo'ng'iroq qilib tekshiring. Rasmiy veb-sayt va
+              ilovalardangina foydalaning.</p>
+          </div>
+        </div>
+
+        <div class="tip-card">
+          <div class="tip-number">05</div>
+          <div>
+            <h3>Bepul sovg'alarga ishonmang</h3>
+            <p>"Siz yutdingiz", "sovrin", "bepul pul" — bular deyarli har doim firibgarlik. Hech kim bepul pul bermaydi.
+            </p>
+          </div>
+        </div>
+
+        <div class="tip-card">
+          <div class="tip-number">06</div>
+          <div>
+            <h3>Kiberpolitsiyaga xabar bering</h3>
+            <p>Firibgarlikka duch kelsangiz, O'zbekiston kiberpolitsiyasiga (1182 raqami) xabar bering. Bu boshqalarni
+              ham himoya qiladi.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 CyberQalqon — Sun'iy intellekt bilan kiberxavfsizlik</p>
+      <ul class="footer-links">
+        <li><a href="#analyze">Tekshirish</a></li>
+        <li><a href="#features">Imkoniyatlar</a></li>
+        <li><a href="#tips">Maslahatlar</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
